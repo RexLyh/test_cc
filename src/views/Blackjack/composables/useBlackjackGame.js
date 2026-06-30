@@ -104,21 +104,67 @@ export function useBlackjackGame() {
     return new Promise((resolve) => setTimeout(resolve, ms))
   }
 
+  // ── Persistence: snapshot current state to localStorage ─────────
+  function saveCurrentState() {
+    saveGame({
+      playerChips: playerChips.value,
+      stats: stats.value,
+      phase: phase.value,
+      currentBet: currentBet.value,
+      dealerHand: dealerHand.value,
+      playerHands: playerHands.value,
+      activeHandIndex: activeHandIndex.value,
+      shoe: deck.shoe.value,
+      dealtCount: deck.dealtCount.value,
+      isGameOver: isGameOver.value,
+      gameOverShown: gameOverShown.value,
+      showSettlement: showSettlement.value,
+      roundResults: roundResults.value,
+      payoutTotal: payoutTotal.value,
+    })
+  }
+
   // ── Initialization ─────────────────────────────────────────────
   function initGame() {
     const saved = loadGame()
     if (saved) {
-      playerChips.value = saved.playerChips
+      // Restore full game state
+      playerChips.value = saved.playerChips ?? INITIAL_CHIPS
       loadStats(saved.stats)
+      phase.value = saved.phase ?? GamePhase.BETTING
+      currentBet.value = saved.currentBet ?? 0
+      dealerHand.value = saved.dealerHand ?? []
+      playerHands.value = saved.playerHands ?? []
+      activeHandIndex.value = saved.activeHandIndex ?? 0
+      isGameOver.value = saved.isGameOver ?? false
+      gameOverShown.value = saved.gameOverShown ?? false
+
+      // Restore shoe to preserve card order
+      if (saved.shoe?.length > 0) {
+        deck.shoe.value = saved.shoe
+        deck.dealtCount.value = saved.dealtCount ?? 0
+      } else {
+        deck.initShoe()
+      }
+
+      // Restore settlement / game-over modal state
+      if (
+        saved.phase === GamePhase.SETTLEMENT ||
+        saved.phase === GamePhase.GAME_OVER
+      ) {
+        showSettlement.value = saved.showSettlement ?? false
+        roundResults.value = saved.roundResults ?? []
+        payoutTotal.value = saved.payoutTotal ?? 0
+      }
     } else {
       playerChips.value = INITIAL_CHIPS
       resetStats()
+      deck.initShoe()
+      resetRound()
+      phase.value = GamePhase.BETTING
+      isGameOver.value = false
+      gameOverShown.value = false
     }
-    deck.initShoe()
-    resetRound()
-    phase.value = GamePhase.BETTING
-    isGameOver.value = false
-    gameOverShown.value = false
   }
 
   function resetRound() {
@@ -137,17 +183,20 @@ export function useBlackjackGame() {
     const newBet = currentBet.value + amount
     if (newBet <= playerChips.value) {
       currentBet.value = newBet
+      saveCurrentState()
     }
   }
 
   function decreaseBet(amount = 10) {
     if (phase.value !== GamePhase.BETTING) return
     currentBet.value = Math.max(0, currentBet.value - amount)
+    saveCurrentState()
   }
 
   function setBet(amount) {
     if (phase.value !== GamePhase.BETTING) return
     currentBet.value = Math.min(amount, playerChips.value)
+    saveCurrentState()
   }
 
   async function confirmBet() {
@@ -256,6 +305,7 @@ export function useBlackjackGame() {
       // No player BJ, start player turn
       phase.value = GamePhase.PLAYER_TURN
       activeHandIndex.value = 0
+      saveCurrentState()
     }
   }
 
@@ -282,6 +332,7 @@ export function useBlackjackGame() {
       hand.status = HandStatus.STATE
       moveToNextHandOrDealer()
     }
+    saveCurrentState()
   }
 
   function stand() {
@@ -292,6 +343,7 @@ export function useBlackjackGame() {
     hand.status = HandStatus.STATE
     recordOperation('stand')
     moveToNextHandOrDealer()
+    saveCurrentState()
   }
 
   function doubleDown() {
@@ -316,6 +368,7 @@ export function useBlackjackGame() {
       hand.status = HandStatus.STATE
     }
     moveToNextHandOrDealer()
+    saveCurrentState()
   }
 
   function split() {
@@ -354,6 +407,7 @@ export function useBlackjackGame() {
 
     recordOperation('split')
     audio.play('deal')
+    saveCurrentState()
   }
 
   function surrender() {
@@ -382,6 +436,7 @@ export function useBlackjackGame() {
     for (let i = activeHandIndex.value + 1; i < playerHands.value.length; i++) {
       if (playerHands.value[i].status === HandStatus.PLAYING) {
         activeHandIndex.value = i
+        saveCurrentState()
         return
       }
     }
@@ -420,6 +475,7 @@ export function useBlackjackGame() {
     audio.play('flip')
     await delay(600)
     anim.finishFlip()
+    saveCurrentState()
 
     // Dealer auto-play
     await playDealer()
@@ -444,6 +500,7 @@ export function useBlackjackGame() {
     }
 
     phase.value = GamePhase.SETTLEMENT
+    saveCurrentState()
     settleAllHands()
   }
 
@@ -530,9 +587,6 @@ export function useBlackjackGame() {
       recordRoundResult(result.result, playerChips.value)
     }
 
-    // Save to localStorage
-    saveGame({ playerChips: playerChips.value, stats: stats.value })
-
     // Check game over
     if (playerChips.value <= 0) {
       isGameOver.value = true
@@ -541,6 +595,9 @@ export function useBlackjackGame() {
     } else {
       phase.value = GamePhase.SETTLEMENT
     }
+
+    // Save to localStorage (after phase change so correct phase is stored)
+    saveCurrentState()
   }
 
   function nextRound() {
@@ -550,6 +607,7 @@ export function useBlackjackGame() {
     if (isGameOver.value && !gameOverShown.value) {
       gameOverShown.value = true
       phase.value = GamePhase.GAME_OVER
+      saveCurrentState()
       return
     }
 
@@ -567,6 +625,7 @@ export function useBlackjackGame() {
     phase.value = GamePhase.BETTING
     currentBet.value = 0
     anim.resetAll()
+    saveCurrentState()
   }
 
   function restartGame() {

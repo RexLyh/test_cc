@@ -28,8 +28,7 @@ export function saveGame(state) {
   try {
     const data = {
       version: STORAGE_VERSION,
-      playerChips: state.playerChips,
-      stats: state.stats,
+      ...state,
       savedAt: new Date().toISOString(),
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data))

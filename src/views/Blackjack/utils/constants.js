@@ -24,7 +24,7 @@ export const MAX_SPLITS = 3 // max 3 splits → up to 4 hands
 
 // localStorage keys
 export const STORAGE_KEY = 'blackjack_save'
-export const STORAGE_VERSION = 1
+export const STORAGE_VERSION = 2
 
 // Game phases
 export const GamePhase = Object.freeze({

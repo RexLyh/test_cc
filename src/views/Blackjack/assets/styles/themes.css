@@ -1,0 +1,462 @@
+/*
+ * ═══════════════════════════════════════
+ * Blackjack Theme System — 4 Distinct Visual Directions
+ * ═══════════════════════════════════════
+ *
+ * Each theme defines a complete set of CSS custom properties.
+ * Theme is applied via a data-theme attribute on the root element:
+ *   data-theme="monte-carlo" | "diamond-heist" | "smoke-mirrors" | "neon-strip"
+ */
+
+/* ═══════════════════════════════════════════
+   A. Monte Carlo Midnight — Art Deco × Old Casino Luxury
+   ═══════════════════════════════════════════ */
+[data-theme='monte-carlo'] {
+  /* ── Palette ───────────────────── */
+  --bj-bg-primary: #0a1f1a;
+  --bj-bg-secondary: #0d2a23;
+  --bj-bg-tertiary: #10382e;
+  --bj-bg-surface: #0f2c24;
+  --bj-bg-surface-glow: rgba(27, 94, 60, 0.3);
+  --bj-bg-modal: linear-gradient(160deg, #0d2a23 0%, #0a1f1a 100%);
+  --bj-bg-overlay: rgba(5, 15, 10, 0.8);
+  --bj-bg-input: rgba(245, 240, 232, 0.06);
+  --bj-bg-hover: rgba(200, 168, 78, 0.08);
+
+  --bj-text-primary: #f5f0e8;
+  --bj-text-secondary: rgba(245, 240, 232, 0.6);
+  --bj-text-muted: rgba(245, 240, 232, 0.35);
+  --bj-text-inverse: #0a1f1a;
+
+  --bj-accent-primary: #c8a84e;
+  --bj-accent-secondary: #8b6914;
+  --bj-accent-gold: #c8a84e;
+  --bj-accent-gold-light: #e0c878;
+
+  --bj-success: #5b9a5b;
+  --bj-success-bg: rgba(91, 154, 91, 0.15);
+  --bj-danger: #c0392b;
+  --bj-danger-bg: rgba(192, 57, 43, 0.12);
+  --bj-warning: #d4912e;
+  --bj-warning-bg: rgba(212, 145, 46, 0.15);
+
+  --bj-border: rgba(200, 168, 78, 0.18);
+  --bj-border-light: rgba(200, 168, 78, 0.08);
+  --bj-border-active: rgba(200, 168, 78, 0.4);
+
+  /* ── Cards ──────────────────────── */
+  --bj-card-face-bg: #f5f0e8;
+  --bj-card-face-border: #d4c9a8;
+  --bj-card-back-bg: linear-gradient(135deg, #1a3a2e 0%, #0d2a23 50%, #1a4a3a 100%);
+  --bj-card-back-border: #c8a84e;
+  --bj-card-back-pattern: rgba(200, 168, 78, 0.12);
+  --bj-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --bj-card-highlight-border: #c8a84e;
+  --bj-card-highlight-glow: 0 0 20px rgba(200, 168, 78, 0.4);
+  --bj-card-empty-bg: rgba(245, 240, 232, 0.06);
+  --bj-card-empty-border: rgba(200, 168, 78, 0.18);
+  --bj-suit-dark: #1a1a2e;
+  --bj-suit-red: #c0392b;
+
+  /* ── Surfaces & panels ──────────── */
+  --bj-panel-bg: rgba(200, 168, 78, 0.04);
+  --bj-panel-border: rgba(200, 168, 78, 0.1);
+  --bj-sidebar-bg: rgba(200, 168, 78, 0.03);
+  --bj-sidebar-border: rgba(200, 168, 78, 0.1);
+
+  /* ── Buttons ────────────────────── */
+  --bj-btn-primary-bg: linear-gradient(135deg, #c8a84e, #8b6914);
+  --bj-btn-primary-text: #0a1f1a;
+  --bj-btn-primary-hover-glow: 0 4px 20px rgba(200, 168, 78, 0.45);
+  --bj-btn-secondary-bg: rgba(200, 168, 78, 0.1);
+  --bj-btn-secondary-border: rgba(200, 168, 78, 0.25);
+  --bj-btn-secondary-text: #f5f0e8;
+  --bj-btn-secondary-hover-bg: rgba(200, 168, 78, 0.2);
+  --bj-btn-ghost-bg: rgba(255, 255, 255, 0.05);
+  --bj-btn-ghost-border: rgba(255, 255, 255, 0.1);
+  --bj-btn-ghost-text: rgba(245, 240, 232, 0.6);
+  --bj-btn-ghost-hover-bg: rgba(200, 168, 78, 0.12);
+
+  /* ── Typography ─────────────────── */
+  --bj-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --bj-font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  --bj-font-mono: 'JetBrains Mono', 'Cascadia Code', monospace;
+  --bj-font-size-xs: 0.7rem;
+  --bj-font-size-sm: 0.8rem;
+  --bj-font-size-md: 0.92rem;
+  --bj-font-size-lg: 1.15rem;
+  --bj-font-size-xl: 1.45rem;
+  --bj-font-size-2xl: 1.8rem;
+  --bj-font-size-3xl: 2.5rem;
+  --bj-font-weight-normal: 400;
+  --bj-font-weight-medium: 500;
+  --bj-font-weight-semibold: 600;
+  --bj-font-weight-bold: 700;
+  --bj-font-weight-extrabold: 800;
+  --bj-letter-spacing-tight: -0.02em;
+  --bj-letter-spacing-normal: 0;
+  --bj-letter-spacing-wide: 0.04em;
+  --bj-letter-spacing-wider: 0.08em;
+
+  /* ── Spacing & radii ────────────── */
+  --bj-radius-sm: 4px;
+  --bj-radius-md: 8px;
+  --bj-radius-lg: 12px;
+  --bj-radius-xl: 16px;
+  --bj-radius-full: 9999px;
+
+  /* ── Shadows & glows ────────────── */
+  --bj-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.2);
+  --bj-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --bj-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --bj-glow-accent: 0 0 16px rgba(200, 168, 78, 0.25);
+  --bj-glow-success: 0 0 16px rgba(91, 154, 91, 0.25);
+  --bj-glow-danger: 0 0 12px rgba(192, 57, 43, 0.2);
+
+  /* ── Transitions ────────────────── */
+  --bj-transition-fast: 0.15s ease;
+  --bj-transition-normal: 0.25s ease;
+  --bj-transition-slow: 0.4s ease;
+
+  /* ── Table-specific ─────────────── */
+  --bj-table-divider: rgba(200, 168, 78, 0.15);
+  --bj-table-spotlight: radial-gradient(ellipse at 50% 40%, rgba(200, 168, 78, 0.06) 0%, transparent 65%);
+  --bj-phase-badge-bg: rgba(200, 168, 78, 0.12);
+  --bj-phase-badge-text: #c8a84e;
+  --bj-toast-bg: rgba(10, 31, 26, 0.95);
+  --bj-toast-text: #c8a84e;
+  --bj-toast-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   B. Diamond Heist — Cold Industrial × Gem Tones
+   ═══════════════════════════════════════════ */
+[data-theme='diamond-heist'] {
+  --bj-bg-primary: #121212;
+  --bj-bg-secondary: #1a1a1a;
+  --bj-bg-tertiary: #222222;
+  --bj-bg-surface: #0d0d0d;
+  --bj-bg-surface-glow: rgba(41, 121, 255, 0.08);
+  --bj-bg-modal: linear-gradient(160deg, #1a1a1a 0%, #121212 100%);
+  --bj-bg-overlay: rgba(0, 0, 0, 0.85);
+  --bj-bg-input: rgba(255, 255, 255, 0.05);
+  --bj-bg-hover: rgba(41, 121, 255, 0.08);
+
+  --bj-text-primary: #f5f5f5;
+  --bj-text-secondary: rgba(245, 245, 245, 0.55);
+  --bj-text-muted: rgba(245, 245, 245, 0.3);
+  --bj-text-inverse: #121212;
+
+  --bj-accent-primary: #2979ff;
+  --bj-accent-secondary: #e53935;
+  --bj-accent-gold: #00e676;
+  --bj-accent-gold-light: #69f0ae;
+
+  --bj-success: #00e676;
+  --bj-success-bg: rgba(0, 230, 118, 0.1);
+  --bj-danger: #e53935;
+  --bj-danger-bg: rgba(229, 57, 53, 0.1);
+  --bj-warning: #ff9100;
+  --bj-warning-bg: rgba(255, 145, 0, 0.12);
+
+  --bj-border: rgba(255, 255, 255, 0.12);
+  --bj-border-light: rgba(255, 255, 255, 0.06);
+  --bj-border-active: rgba(41, 121, 255, 0.4);
+
+  --bj-card-face-bg: #ffffff;
+  --bj-card-face-border: #333333;
+  --bj-card-back-bg: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 50%, #1a1a2e 100%);
+  --bj-card-back-border: #2979ff;
+  --bj-card-back-pattern: rgba(41, 121, 255, 0.08);
+  --bj-card-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  --bj-card-highlight-border: #00e676;
+  --bj-card-highlight-glow: 0 0 20px rgba(0, 230, 118, 0.35);
+  --bj-card-empty-bg: rgba(255, 255, 255, 0.04);
+  --bj-card-empty-border: rgba(255, 255, 255, 0.1);
+  --bj-suit-dark: #1a1a2e;
+  --bj-suit-red: #e53935;
+
+  --bj-panel-bg: rgba(255, 255, 255, 0.02);
+  --bj-panel-border: rgba(255, 255, 255, 0.08);
+  --bj-sidebar-bg: rgba(255, 255, 255, 0.02);
+  --bj-sidebar-border: rgba(255, 255, 255, 0.06);
+
+  --bj-btn-primary-bg: linear-gradient(135deg, #2979ff, #1565c0);
+  --bj-btn-primary-text: #ffffff;
+  --bj-btn-primary-hover-glow: 0 4px 20px rgba(41, 121, 255, 0.4);
+  --bj-btn-secondary-bg: rgba(41, 121, 255, 0.08);
+  --bj-btn-secondary-border: rgba(41, 121, 255, 0.25);
+  --bj-btn-secondary-text: #f5f5f5;
+  --bj-btn-secondary-hover-bg: rgba(41, 121, 255, 0.16);
+  --bj-btn-ghost-bg: rgba(255, 255, 255, 0.03);
+  --bj-btn-ghost-border: rgba(255, 255, 255, 0.08);
+  --bj-btn-ghost-text: rgba(245, 245, 245, 0.55);
+  --bj-btn-ghost-hover-bg: rgba(41, 121, 255, 0.1);
+
+  --bj-font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --bj-font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --bj-font-mono: 'Fira Code', 'Cascadia Code', monospace;
+  --bj-font-size-xs: 0.7rem;
+  --bj-font-size-sm: 0.8rem;
+  --bj-font-size-md: 0.9rem;
+  --bj-font-size-lg: 1.1rem;
+  --bj-font-size-xl: 1.4rem;
+  --bj-font-size-2xl: 1.7rem;
+  --bj-font-size-3xl: 2.4rem;
+  --bj-font-weight-normal: 400;
+  --bj-font-weight-medium: 500;
+  --bj-font-weight-semibold: 600;
+  --bj-font-weight-bold: 700;
+  --bj-font-weight-extrabold: 800;
+  --bj-letter-spacing-tight: -0.03em;
+  --bj-letter-spacing-normal: -0.01em;
+  --bj-letter-spacing-wide: 0.03em;
+  --bj-letter-spacing-wider: 0.06em;
+
+  --bj-radius-sm: 0px;
+  --bj-radius-md: 0px;
+  --bj-radius-lg: 0px;
+  --bj-radius-xl: 0px;
+  --bj-radius-full: 0px;
+
+  --bj-shadow-sm: 0 2px 0 rgba(0, 0, 0, 0.3);
+  --bj-shadow-md: 0 4px 0 rgba(0, 0, 0, 0.4);
+  --bj-shadow-lg: 0 8px 0 rgba(0, 0, 0, 0.5);
+  --bj-glow-accent: 0 0 12px rgba(41, 121, 255, 0.2);
+  --bj-glow-success: 0 0 12px rgba(0, 230, 118, 0.2);
+  --bj-glow-danger: 0 0 10px rgba(229, 57, 53, 0.15);
+
+  --bj-transition-fast: 0.12s ease;
+  --bj-transition-normal: 0.2s ease;
+  --bj-transition-slow: 0.35s ease;
+
+  --bj-table-divider: rgba(255, 255, 255, 0.06);
+  --bj-table-spotlight: none;
+  --bj-phase-badge-bg: rgba(41, 121, 255, 0.1);
+  --bj-phase-badge-text: #448aff;
+  --bj-toast-bg: rgba(18, 18, 18, 0.95);
+  --bj-toast-text: #00e676;
+  --bj-toast-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   C. Smoke & Mirrors — Prohibition × Amber Glow
+   ═══════════════════════════════════════════ */
+[data-theme='smoke-mirrors'] {
+  --bj-bg-primary: #2c1810;
+  --bj-bg-secondary: #1a0d06;
+  --bj-bg-tertiary: #3d2218;
+  --bj-bg-surface: #261510;
+  --bj-bg-surface-glow: rgba(196, 149, 106, 0.15);
+  --bj-bg-modal: linear-gradient(160deg, #2c1810 0%, #1a0d06 100%);
+  --bj-bg-overlay: rgba(16, 7, 3, 0.85);
+  --bj-bg-input: rgba(240, 230, 216, 0.05);
+  --bj-bg-hover: rgba(196, 149, 106, 0.08);
+
+  --bj-text-primary: #f0e6d8;
+  --bj-text-secondary: rgba(240, 230, 216, 0.55);
+  --bj-text-muted: rgba(240, 230, 216, 0.3);
+  --bj-text-inverse: #2c1810;
+
+  --bj-accent-primary: #c4956a;
+  --bj-accent-secondary: #4a3728;
+  --bj-accent-gold: #d4a76a;
+  --bj-accent-gold-light: #e8c89a;
+
+  --bj-success: #7c9a5e;
+  --bj-success-bg: rgba(124, 154, 94, 0.12);
+  --bj-danger: #b8533d;
+  --bj-danger-bg: rgba(184, 83, 61, 0.12);
+  --bj-warning: #c4956a;
+  --bj-warning-bg: rgba(196, 149, 106, 0.12);
+
+  --bj-border: rgba(196, 149, 106, 0.18);
+  --bj-border-light: rgba(196, 149, 106, 0.07);
+  --bj-border-active: rgba(196, 149, 106, 0.35);
+
+  --bj-card-face-bg: #f0e6d8;
+  --bj-card-face-border: #c4a882;
+  --bj-card-back-bg: linear-gradient(135deg, #4a3728 0%, #2c1810 50%, #3d2218 100%);
+  --bj-card-back-border: #c4956a;
+  --bj-card-back-pattern: rgba(196, 149, 106, 0.1);
+  --bj-card-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+  --bj-card-highlight-border: #d4a76a;
+  --bj-card-highlight-glow: 0 0 24px rgba(196, 149, 106, 0.35);
+  --bj-card-empty-bg: rgba(240, 230, 216, 0.05);
+  --bj-card-empty-border: rgba(196, 149, 106, 0.15);
+  --bj-suit-dark: #2c1810;
+  --bj-suit-red: #b8533d;
+
+  --bj-panel-bg: rgba(196, 149, 106, 0.03);
+  --bj-panel-border: rgba(196, 149, 106, 0.08);
+  --bj-sidebar-bg: rgba(196, 149, 106, 0.02);
+  --bj-sidebar-border: rgba(196, 149, 106, 0.08);
+
+  --bj-btn-primary-bg: linear-gradient(135deg, #c4956a, #8b5e3c);
+  --bj-btn-primary-text: #f0e6d8;
+  --bj-btn-primary-hover-glow: 0 4px 20px rgba(196, 149, 106, 0.4);
+  --bj-btn-secondary-bg: rgba(196, 149, 106, 0.1);
+  --bj-btn-secondary-border: rgba(196, 149, 106, 0.25);
+  --bj-btn-secondary-text: #f0e6d8;
+  --bj-btn-secondary-hover-bg: rgba(196, 149, 106, 0.18);
+  --bj-btn-ghost-bg: rgba(255, 255, 255, 0.04);
+  --bj-btn-ghost-border: rgba(255, 255, 255, 0.08);
+  --bj-btn-ghost-text: rgba(240, 230, 216, 0.55);
+  --bj-btn-ghost-hover-bg: rgba(196, 149, 106, 0.1);
+
+  --bj-font-display: 'EB Garamond', 'Garamond', Georgia, serif;
+  --bj-font-body: 'Lora', Georgia, 'Times New Roman', serif;
+  --bj-font-mono: 'Crimson Text', Georgia, serif;
+  --bj-font-size-xs: 0.72rem;
+  --bj-font-size-sm: 0.82rem;
+  --bj-font-size-md: 0.95rem;
+  --bj-font-size-lg: 1.2rem;
+  --bj-font-size-xl: 1.5rem;
+  --bj-font-size-2xl: 1.9rem;
+  --bj-font-size-3xl: 2.6rem;
+  --bj-font-weight-normal: 400;
+  --bj-font-weight-medium: 500;
+  --bj-font-weight-semibold: 600;
+  --bj-font-weight-bold: 700;
+  --bj-font-weight-extrabold: 800;
+  --bj-letter-spacing-tight: -0.01em;
+  --bj-letter-spacing-normal: 0;
+  --bj-letter-spacing-wide: 0.05em;
+  --bj-letter-spacing-wider: 0.1em;
+
+  --bj-radius-sm: 6px;
+  --bj-radius-md: 10px;
+  --bj-radius-lg: 14px;
+  --bj-radius-xl: 20px;
+  --bj-radius-full: 9999px;
+
+  --bj-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --bj-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.45);
+  --bj-shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.6);
+  --bj-glow-accent: 0 0 20px rgba(196, 149, 106, 0.2);
+  --bj-glow-success: 0 0 16px rgba(124, 154, 94, 0.2);
+  --bj-glow-danger: 0 0 14px rgba(184, 83, 61, 0.18);
+
+  --bj-transition-fast: 0.2s ease;
+  --bj-transition-normal: 0.3s ease;
+  --bj-transition-slow: 0.5s ease;
+
+  --bj-table-divider: rgba(196, 149, 106, 0.12);
+  --bj-table-spotlight: radial-gradient(ellipse at 50% 35%, rgba(196, 149, 106, 0.1) 0%, transparent 60%);
+  --bj-phase-badge-bg: rgba(196, 149, 106, 0.12);
+  --bj-phase-badge-text: #c4956a;
+  --bj-toast-bg: rgba(44, 24, 16, 0.95);
+  --bj-toast-text: #d4a76a;
+  --bj-toast-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+
+/* ═══════════════════════════════════════════
+   D. Neon Strip — Retro Vegas × Synthwave
+   ═══════════════════════════════════════════ */
+[data-theme='neon-strip'] {
+  --bj-bg-primary: #0a0a14;
+  --bj-bg-secondary: #0f0a1e;
+  --bj-bg-tertiary: #150a28;
+  --bj-bg-surface: #0c0a18;
+  --bj-bg-surface-glow: rgba(123, 47, 190, 0.1);
+  --bj-bg-modal: linear-gradient(160deg, #0f0a1e 0%, #0a0a14 100%);
+  --bj-bg-overlay: rgba(6, 4, 14, 0.85);
+  --bj-bg-input: rgba(255, 255, 255, 0.06);
+  --bj-bg-hover: rgba(255, 45, 149, 0.08);
+
+  --bj-text-primary: #f8f8ff;
+  --bj-text-secondary: rgba(248, 248, 255, 0.6);
+  --bj-text-muted: rgba(248, 248, 255, 0.33);
+  --bj-text-inverse: #0a0a14;
+
+  --bj-accent-primary: #ff2d95;
+  --bj-accent-secondary: #00e5ff;
+  --bj-accent-gold: #ffd700;
+  --bj-accent-gold-light: #ffe44d;
+
+  --bj-success: #00e5ff;
+  --bj-success-bg: rgba(0, 229, 255, 0.1);
+  --bj-danger: #ff2d95;
+  --bj-danger-bg: rgba(255, 45, 149, 0.1);
+  --bj-warning: #ffd700;
+  --bj-warning-bg: rgba(255, 215, 0, 0.1);
+
+  --bj-border: rgba(255, 45, 149, 0.2);
+  --bj-border-light: rgba(0, 229, 255, 0.08);
+  --bj-border-active: rgba(255, 45, 149, 0.45);
+
+  --bj-card-face-bg: #1a1030;
+  --bj-card-face-border: #7b2fbe;
+  --bj-card-back-bg: linear-gradient(135deg, #1a1030 0%, #0f0a1e 50%, #1a1030 100%);
+  --bj-card-back-border: #ff2d95;
+  --bj-card-back-pattern: rgba(255, 45, 149, 0.06);
+  --bj-card-shadow: 0 0 16px rgba(123, 47, 190, 0.3);
+  --bj-card-highlight-border: #ffd700;
+  --bj-card-highlight-glow: 0 0 24px rgba(255, 215, 0, 0.45);
+  --bj-card-empty-bg: rgba(248, 248, 255, 0.04);
+  --bj-card-empty-border: rgba(255, 45, 149, 0.2);
+  --bj-suit-dark: #e0d0ff;
+  --bj-suit-red: #ff7093;
+
+  --bj-panel-bg: rgba(123, 47, 190, 0.06);
+  --bj-panel-border: rgba(255, 45, 149, 0.12);
+  --bj-sidebar-bg: rgba(123, 47, 190, 0.04);
+  --bj-sidebar-border: rgba(255, 45, 149, 0.08);
+
+  --bj-btn-primary-bg: linear-gradient(135deg, #ff2d95, #c51162);
+  --bj-btn-primary-text: #ffffff;
+  --bj-btn-primary-hover-glow: 0 0 24px rgba(255, 45, 149, 0.5);
+  --bj-btn-secondary-bg: rgba(255, 45, 149, 0.1);
+  --bj-btn-secondary-border: rgba(255, 45, 149, 0.3);
+  --bj-btn-secondary-text: #f8f8ff;
+  --bj-btn-secondary-hover-bg: rgba(255, 45, 149, 0.2);
+  --bj-btn-ghost-bg: rgba(255, 255, 255, 0.04);
+  --bj-btn-ghost-border: rgba(255, 255, 255, 0.1);
+  --bj-btn-ghost-text: rgba(248, 248, 255, 0.55);
+  --bj-btn-ghost-hover-bg: rgba(255, 45, 149, 0.1);
+
+  --bj-font-display: 'Monoton', 'Arial Black', system-ui, sans-serif;
+  --bj-font-body: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --bj-font-mono: 'Share Tech Mono', 'Courier New', monospace;
+  --bj-font-size-xs: 0.7rem;
+  --bj-font-size-sm: 0.8rem;
+  --bj-font-size-md: 0.92rem;
+  --bj-font-size-lg: 1.15rem;
+  --bj-font-size-xl: 1.5rem;
+  --bj-font-size-2xl: 1.8rem;
+  --bj-font-size-3xl: 2.5rem;
+  --bj-font-weight-normal: 300;
+  --bj-font-weight-medium: 400;
+  --bj-font-weight-semibold: 500;
+  --bj-font-weight-bold: 600;
+  --bj-font-weight-extrabold: 700;
+  --bj-letter-spacing-tight: -0.01em;
+  --bj-letter-spacing-normal: 0.02em;
+  --bj-letter-spacing-wide: 0.06em;
+  --bj-letter-spacing-wider: 0.12em;
+
+  --bj-radius-sm: 4px;
+  --bj-radius-md: 8px;
+  --bj-radius-lg: 12px;
+  --bj-radius-xl: 16px;
+  --bj-radius-full: 9999px;
+
+  --bj-shadow-sm: 0 0 8px rgba(123, 47, 190, 0.2);
+  --bj-shadow-md: 0 0 20px rgba(123, 47, 190, 0.3);
+  --bj-shadow-lg: 0 0 40px rgba(123, 47, 190, 0.4);
+  --bj-glow-accent: 0 0 20px rgba(255, 45, 149, 0.35);
+  --bj-glow-success: 0 0 20px rgba(0, 229, 255, 0.35);
+  --bj-glow-danger: 0 0 16px rgba(255, 45, 149, 0.3);
+
+  --bj-transition-fast: 0.15s ease;
+  --bj-transition-normal: 0.25s ease;
+  --bj-transition-slow: 0.4s ease;
+
+  --bj-table-divider: rgba(255, 45, 149, 0.15);
+  --bj-table-spotlight: none;
+  --bj-phase-badge-bg: rgba(255, 45, 149, 0.12);
+  --bj-phase-badge-text: #ff2d95;
+  --bj-toast-bg: rgba(10, 10, 20, 0.95);
+  --bj-toast-text: #00e5ff;
+  --bj-toast-shadow: 0 0 24px rgba(123, 47, 190, 0.4);
+}

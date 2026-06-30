@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(pnpm --version)",
+      "Bash(yarn --version)",
+      "Bash(pnpm create *)",
+      "Bash(cd .. && pnpm create vue@latest test_cc_1_temp --force --router --vitest --eslint --prettier 2>&1)",
+      "Read(//e/projects/**)",
+      "Bash(cp -r ../test_cc_1_temp/* ../test_cc_1_temp/.*  .)",
+      "Bash(rm -rf ../test_cc_1_temp)",
+      "Bash(pnpm install *)",
+      "Bash(pnpm test:unit --run)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm lint *)"
+    ]
+  }
+}

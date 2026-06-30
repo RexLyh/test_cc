@@ -1,0 +1,16 @@
+/*
+ * Google Fonts — imported once for all Blackjack themes.
+ * Each theme uses a subset; browsers only download what's actually used.
+ */
+
+/* Monte Carlo: Playfair Display (display) + DM Sans (body) + JetBrains Mono (data) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&display=swap');
+
+/* Diamond Heist: Space Grotesk (display) + Inter (body) + Fira Code (data) */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* Smoke & Mirrors: EB Garamond (display) + Lora (body) + Crimson Text (data) */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* Neon Strip: Monoton (display) + Outfit (body) + Share Tech Mono (data) */
+@import url('https://fonts.googleapis.com/css2?family=Monoton&family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');

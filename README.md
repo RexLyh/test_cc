@@ -1,50 +1,52 @@
-# test_cc_1_temp
+# test_cc_1
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 interactive game collection featuring **Blackjack** and **MemoryGame**.
 
-## Recommended IDE Setup
+## Tech Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Framework**: Vue 3 (Composition API, `<script setup>`)
+- **Build**: Vite 8
+- **Router**: Vue Router 5
+- **Testing**: Vitest + jsdom
+- **Linting**: ESLint + Oxlint
+- **Formatting**: Prettier
 
-## Recommended Browser Setup
+## Projects
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+### 🃏 Blackjack (21点)
+A full-featured casino-style blackjack game with:
+- Chip-based betting system
+- Dealer & player hand areas
+- Hit / Stand / Double / Split actions
+- Settlement & game-over modals
+- Stats tracking with sidebar
+- Theme switcher
 
-## Customize configuration
+### 🧠 MemoryGame (记忆翻牌)
+A card-matching memory game with two versions:
+- **Basic**: Simple flip-and-match gameplay
+- **V1 Enhanced**: Enhanced version with combos, leaderboard, and victory animations
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Getting Started
 
-## Project Setup
-
-```sh
-pnpm install
+```bash
+pnpm install      # Install dependencies
+pnpm dev          # Start dev server
+pnpm build        # Production build
+pnpm test:unit    # Run unit tests
+pnpm lint         # Lint & auto-fix
 ```
 
-### Compile and Hot-Reload for Development
+## Project Structure
 
-```sh
-pnpm dev
 ```
-
-### Compile and Minify for Production
-
-```sh
-pnpm build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-pnpm test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-pnpm lint
+src/
+├── App.vue                    # Root layout
+├── main.js                    # App entry point
+├── router/index.js            # Vue Router config
+├── views/
+│   ├── Blackjack/             # Blackjack game (view + components)
+│   ├── MemoryGameView.vue     # Memory game v1
+│   └── MemoryGameV1/          # Memory game enhanced version
+└── components/                # Shared components & tests
 ```
